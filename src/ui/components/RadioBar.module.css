@@ -1,0 +1,28 @@
+.bar {
+  display: flex;
+  background: var(--stock);
+}
+
+.bar label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  min-height: var(--touch);
+  cursor: pointer;
+}
+
+.bar label + label {
+  border-left: var(--line) solid var(--ink);
+}
+
+.bar label:has(:checked) {
+  background: var(--yolk);
+}
+
+.bar input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--ink);
+}

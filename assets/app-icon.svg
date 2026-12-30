@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<rect width="512" height="512" fill="#a9c4c1"/>
+<g stroke="#211c1a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="322" cy="190" r="102" fill="#f0cb46"/>
+<path fill="none" stroke-width="32" d="M280 220C330 290 344 360 336 460"/>
+<path fill="none" stroke="#5b6b33" stroke-width="9" d="M280 220C330 290 344 360 336 460"/>
+<path fill="#5b6b33" d="M-20 540V428C90 398 190 396 280 412S450 428 532 400V540z"/>
+<g transform="translate(6 10) rotate(16 256 240) scale(.92)" stroke-width="13">
+<path fill="#5b6b33" d="M262 172C250 116 200 88 150 108C96 130 88 200 116 256C142 306 196 330 232 404C272 340 336 318 372 268C410 214 404 142 356 112C312 88 270 118 262 172z"/>
+<g fill="none" stroke="#f3ebd8" stroke-width="9">
+<path d="M258 212C252 262 244 306 235 352"/>
+<path d="M258 212C232 184 200 166 164 160M258 212C288 184 318 166 350 164"/>
+<path d="M255 240C222 240 184 238 150 226M255 240C292 244 326 240 358 226"/>
+</g>
+<path fill="#f3ebd8" stroke-width="11" d="M272 222C292 248 311 268 311 293A39 39 0 0 1 233 293C233 268 252 248 272 222z"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,225 @@
+@font-face {
+  font-family: 'Song Myung';
+  src: url('../assets/fonts/song-myung.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gowun Dodum';
+  src: url('../assets/fonts/gowun-dodum.woff2') format('woff2');
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  /* 17px. 브라우저의 글자 크기 설정을 따라 커진다. */
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* 고정된 내비게이션이 초점을 받은 요소를 가리지 않게 한다. */
+  scroll-padding-block: calc(var(--margin) + var(--space-m))
+    calc(var(--margin) + var(--nav-height) + var(--space-m));
+}
+
+body {
+  padding: var(--margin);
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-synthesis: none;
+}
+
+/* 화면을 카드 한 장으로 만드는 카드지 여백과 먹선. 내용은 이 아래로 스크롤된다. */
+body::after {
+  content: '';
+  position: fixed;
+  z-index: 2;
+  inset: var(--margin);
+  border: var(--line) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 0 0 32px var(--stock);
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+p,
+dd {
+  max-width: 34em;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* 먹색 선 바깥에 카드지색 선을 겹쳐 어느 바탕에서도 보인다. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  box-shadow: 0 0 0 5px var(--stock);
+}
+
+/* 문장 밖에 따로 놓인 링크. 손가락으로 누를 크기를 두고, 초점 표시가 글자에 붙지 않게 한다. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  margin-inline: -6px;
+  padding-inline: 6px;
+}
+
+summary {
+  padding-block: 10px;
+  cursor: pointer;
+}
+
+/* 버튼과 버튼처럼 보이는 링크. primary는 화면의 주 동작 하나, danger는 지우기에만 쓴다. */
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 6px 20px;
+  border: var(--line) solid var(--ink);
+  border-radius: 3px;
+  background: var(--stock);
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--yolk);
+}
+
+.danger {
+  background: var(--brick);
+  color: var(--stock);
+}
+
+button:hover,
+.button:hover {
+  text-decoration: underline;
+}
+
+button:disabled {
+  border-style: dashed;
+  background: none;
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+/* 긴 글을 담는 카드지 */
+.paper {
+  padding: var(--space-m);
+  border: var(--line) solid var(--ink);
+  background: var(--stock);
+}
+
+/* 화면 하나의 내용. 폭을 넓게 쓰는 화면은 내용에 wide를 붙인다. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--space-m);
+}
+
+.screen:has(.wide) {
+  max-width: 66rem;
+}
+
+/* 화면 낭독기에만 들리는 글 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+}
+
+/* 낮은 화면에서는 안내가 위에 붙어도 첫 화면의 버튼이 되도록 스크롤 없이 보이게 한다. */
+@media (max-height: 37.5em) {
+  .screen {
+    gap: var(--space-m);
+  }
+}
+
+@media (min-width: 768px) {
+  .paper {
+    padding: var(--space-l);
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-block: calc(var(--margin) + var(--nav-height) + var(--space-m))
+      calc(var(--margin) + var(--space-m));
+  }
+
+  .screen {
+    padding-top: var(--space-l);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

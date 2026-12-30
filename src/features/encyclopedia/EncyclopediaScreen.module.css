@@ -1,0 +1,96 @@
+.guide {
+  align-self: center;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 긴 목록을 훑는 동안 위에 붙어 있는 띠. 풀이 화면의 주제 선택과 같은 모양이다. */
+.jumps {
+  position: sticky;
+  z-index: 1;
+  top: var(--margin);
+  margin-inline: calc(-1 * var(--space-m));
+  border-block: var(--line) solid var(--ink);
+  background: var(--stock);
+}
+
+.jumps ul {
+  display: flex;
+}
+
+.jumps li {
+  flex: 1;
+}
+
+.jumps li + li {
+  border-left: var(--line) solid var(--ink);
+}
+
+.jumps a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  text-align: center;
+}
+
+.sections {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* 초점을 받은 제목과 카드가 위의 띠에 가리지 않게 한다. */
+.sections h2,
+.cards a {
+  scroll-margin-top: calc(var(--touch) + 2 * var(--line));
+}
+
+/* 초점 표시가 글자에 붙지 않게 여백을 둔다. */
+.sections h2 {
+  width: fit-content;
+  margin-inline: -6px;
+  padding-inline: 6px;
+}
+
+/* 가장 좁은 칸에도 이름판의 '수레바퀴'가 한 줄에 들어간다. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.8rem, 1fr));
+  gap: var(--space-m) var(--space-s);
+  margin-top: var(--space-s);
+}
+
+.cards a {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 4px;
+  height: 100%;
+  text-decoration: none;
+}
+
+.cards a:hover {
+  text-decoration: underline;
+}
+
+.cards a > div {
+  display: grid;
+}
+
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-l) var(--space-m);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* 위쪽 내비게이션의 아래 먹선에 겹쳐 붙는다. */
+  .jumps {
+    top: calc(var(--margin) + var(--nav-height) - var(--line));
+    border-inline: var(--line) solid var(--ink);
+  }
+
+  .cards {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}

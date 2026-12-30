@@ -1,0 +1,14 @@
+/* 화면의 이름판 */
+.title {
+  align-self: center;
+  width: min(100%, 24rem);
+  padding: 8px 20px;
+  border: var(--line) solid var(--ink);
+  background: var(--stock);
+  font-size: var(--text-xl);
+  text-align: center;
+}
+
+.section {
+  font-size: var(--text-l);
+}

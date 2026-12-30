@@ -1,0 +1,14 @@
+/* 앞면과 뒷면이 함께 쓴다. 폭은 부모가 정하고 높이는 그림 비율을 따른다. */
+.card {
+  width: 100%;
+  height: auto;
+  border: var(--line) solid var(--ink);
+  /* 그림을 받는 동안에도 카드로 보이게 한다. */
+  background: var(--stock);
+  /* 스캔한 카드의 둥근 모서리에 남은 흰 여백을 가린다. */
+  border-radius: 6.5% / 3.8%;
+}
+
+.reversed {
+  transform: rotate(180deg);
+}

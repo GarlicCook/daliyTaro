@@ -1,0 +1,75 @@
+.date {
+  align-self: center;
+}
+
+/* 풀이를 읽어 내려간 뒤에도 지난 카드라는 것을 알 수 있게 위에 붙어 있는다. */
+.dateChanged {
+  position: sticky;
+  z-index: 1;
+  top: calc(var(--margin) + var(--space-s));
+}
+
+/* 뒤집어도 카드가 제자리에 있도록 ReadingView의 카드와 같은 배치를 쓴다. */
+.undrawn {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+}
+
+/* 카드 뒷면과 이름판 전체가 버튼이다. */
+.deck {
+  display: grid;
+  gap: var(--space-s);
+  width: var(--card-width);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* 화면이 낮아 카드 아래쪽이 내비게이션에 가려도 이름판은 그 위에 보인다. */
+.deck > span {
+  position: sticky;
+  bottom: calc(var(--margin) + var(--nav-height) + var(--space-s));
+}
+
+.guide {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.guide > p {
+  justify-self: center;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.install {
+  display: grid;
+  gap: var(--space-s);
+}
+
+@media (min-width: 768px) {
+  .undrawn {
+    grid-template-columns: var(--card-width) minmax(0, 1fr);
+    column-gap: var(--space-l);
+  }
+
+  .guide {
+    align-content: start;
+  }
+
+  .guide > p {
+    justify-self: start;
+    text-align: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .deck > span {
+    bottom: calc(var(--margin) + var(--space-s));
+  }
+
+  .dateChanged {
+    top: calc(var(--margin) + var(--nav-height) + var(--space-s));
+  }
+}

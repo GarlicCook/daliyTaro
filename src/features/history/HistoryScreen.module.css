@@ -1,0 +1,66 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.install {
+  display: grid;
+  gap: var(--space-s);
+}
+
+/* 기록 수와 모두 지우기를 한 줄에, 알릴 것이 있으면 그 아래에 둔다. 글자를 키우면 모두 지우기도 내려간다. */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+}
+
+.about > :first-child {
+  flex: 1 1 7em;
+}
+
+.about > :nth-child(n + 3) {
+  flex-basis: 100%;
+}
+
+/* 줄을 그어 나눈 카드지 한 장 */
+.list {
+  border: var(--line) solid var(--ink);
+  background: var(--stock);
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.list li + li {
+  border-top: var(--line) solid var(--ink);
+}
+
+.open {
+  padding: 12px var(--space-s) 12px var(--space-m);
+  text-decoration: none;
+}
+
+.delete {
+  align-self: start;
+  padding-inline: var(--space-s) var(--space-m);
+  border: 0;
+  background: none;
+  color: var(--brick);
+  font-size: var(--text-s);
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+}

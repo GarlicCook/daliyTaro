@@ -1,0 +1,35 @@
+.form {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: var(--line) solid var(--ink);
+  border-radius: 3px;
+  background: none;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.field textarea[aria-invalid='true'] {
+  border-color: var(--brick);
+}
+
+.reason {
+  color: var(--brick);
+}
+
+.hint {
+  font-size: var(--text-s);
+}
+
+.form > button {
+  justify-self: start;
+}

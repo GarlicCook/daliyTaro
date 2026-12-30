@@ -29,3 +29,8 @@ Thumbs.db
 .gitignore.git-init.bak
 .*.init-dir-*/
 # banker:git-init:end
+
+dist/
+.gate/
+test-results/
+playwright-report/

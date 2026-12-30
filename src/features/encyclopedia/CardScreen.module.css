@@ -1,0 +1,76 @@
+.names {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s);
+  text-align: center;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* 360×740 화면에서 그림과 방향 선택이 함께 보이는 크기 */
+.picture {
+  align-self: center;
+  width: min(14rem, 100%);
+}
+
+/* 글을 읽어 내려가는 동안 위에 붙어 있는 띠. 풀이 화면의 주제 선택과 같은 모양이다. */
+.orientation {
+  position: sticky;
+  z-index: 1;
+  top: var(--margin);
+  margin-inline: calc(-1 * var(--space-m));
+  border-block: var(--line) solid var(--ink);
+}
+
+.texts,
+.passages {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 그림은 왼쪽, 방향 선택과 글은 오른쪽 */
+@media (min-width: 768px) {
+  .detail {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 15rem minmax(0, 38rem);
+    justify-content: center;
+    column-gap: var(--space-l);
+  }
+
+  .picture {
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: 100%;
+  }
+
+  .orientation {
+    position: static;
+    margin-inline: 0;
+    border-inline: var(--line) solid var(--ink);
+  }
+
+  .texts {
+    grid-column: 2;
+    align-content: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .detail {
+    grid-template-columns: 18rem minmax(0, 38rem);
+  }
+}

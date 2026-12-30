@@ -1,0 +1,19 @@
+.dialog {
+  width: min(28rem, 100% - 2 * (var(--margin) + var(--space-m)));
+  max-height: calc(100dvh - 2 * (var(--margin) + var(--space-m)));
+  margin: auto;
+  padding: var(--space-l);
+  border: var(--line) solid var(--ink);
+  background: var(--stock);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(33 28 26 / 65%);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}

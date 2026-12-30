@@ -1,0 +1,11 @@
+/* 미리 받아 둔 풀이는 곧바로 나오므로, 안내가 한순간 번쩍이지 않게 늦게 보인다. */
+.loading {
+  text-align: center;
+  animation: appear 0s 300ms both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}

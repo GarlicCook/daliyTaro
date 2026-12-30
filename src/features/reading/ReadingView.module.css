@@ -1,0 +1,204 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.question {
+  align-self: center;
+  font-size: var(--text-l);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.questionLabel {
+  display: block;
+  font-size: var(--text-s);
+}
+
+/* 카드 세 장의 폭을 다 쓰면 줄이 너무 길어지는 글 */
+.narrow {
+  align-self: center;
+  width: min(100%, 38rem);
+}
+
+.three {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* 그림 아래에 글을 두는 한 줄 배치 */
+.card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+}
+
+.picture {
+  display: grid;
+  align-content: start;
+  gap: var(--space-s);
+  width: var(--card-width);
+}
+
+/* 앞면과 뒷면을 등을 맞대어 겹쳐 두고 뒷면부터 돌린다. */
+.turning {
+  display: grid;
+  transform-style: preserve-3d;
+  animation: turn 520ms cubic-bezier(0.4, 0, 0.2, 1) var(--flip-delay) both;
+}
+
+.turning > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.turning > :last-child {
+  transform: rotateY(180deg);
+}
+
+@keyframes turn {
+  from {
+    transform: perspective(60rem) rotateY(180deg);
+  }
+
+  to {
+    transform: perspective(60rem) rotateY(0deg);
+  }
+}
+
+/* 세 장은 과거, 현재, 미래 순서로 뒤집는다. */
+.flipping {
+  --flip-delay: 0ms;
+}
+
+.three > .flipping:nth-of-type(2) {
+  --flip-delay: 180ms;
+}
+
+.three > .flipping:nth-of-type(3) {
+  --flip-delay: 360ms;
+}
+
+/* 카드가 다 뒤집히기 전에 이름과 풀이를 먼저 읽지 않게 한다. */
+.flipping > .picture > :last-child,
+.flipping > .picture ~ * {
+  animation: appear 0s calc(var(--flip-delay) + 520ms) both;
+}
+
+.texts,
+.topic {
+  width: 100%;
+  max-width: 38rem;
+}
+
+.texts {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* 위의 종이에 이어 붙여 한 장처럼 보이게 한다. */
+.topic {
+  margin-top: calc(-1 * var(--space-m) - var(--line));
+  border-top-style: dashed;
+}
+
+/* 카드 세 장을 읽어 내려가는 동안 위에 붙어 있는 띠. 바꾼 주제를 그 자리에서 볼 수 있다. */
+.topics {
+  position: sticky;
+  z-index: 1;
+  top: var(--margin);
+  margin-inline: calc(-1 * var(--space-m));
+  border-block: var(--line) solid var(--ink);
+}
+
+.loading {
+  justify-self: center;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* 그림 왼쪽, 글 오른쪽 */
+@media (min-width: 768px) {
+  .card {
+    grid-template-rows: repeat(3, auto) 1fr;
+    grid-template-columns: var(--card-width) minmax(0, 1fr);
+    justify-items: start;
+    column-gap: var(--space-l);
+  }
+
+  .card > * {
+    grid-column: 2;
+  }
+
+  .card > .picture {
+    grid-row: 1 / span 4;
+    grid-column: 1;
+  }
+}
+
+/* 세 장을 나란히 놓고, 자리마다 제목, 그림, 글의 줄을 맞춘다. 주제는 전반과 주제별 글 사이에서 고른다. */
+@media (min-width: 1024px) {
+  .three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m) var(--space-l);
+  }
+
+  .three > .topics,
+  .three > .loading {
+    grid-row: 5;
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .three > .card {
+    grid-row: 1 / span 6;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  /* 주제 선택과 줄이 겹치므로 칸을 직접 정한다. 맡기면 옆에 새 칸이 생긴다. */
+  .three > .card:nth-of-type(1) {
+    grid-column: 1;
+  }
+
+  .three > .card:nth-of-type(2) {
+    grid-column: 2;
+  }
+
+  .three > .card:nth-of-type(3) {
+    grid-column: 3;
+  }
+
+  .three > .card > * {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .three .texts {
+    grid-row: 3 / span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .three .topic {
+    grid-row: 6;
+    margin-top: 0;
+    border-top-style: solid;
+  }
+
+  .topics {
+    position: static;
+    width: 24rem;
+    margin-block: var(--space-s);
+    margin-inline: 0;
+    border-inline: var(--line) solid var(--ink);
+  }
+}

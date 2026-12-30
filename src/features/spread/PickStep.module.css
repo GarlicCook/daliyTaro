@@ -1,0 +1,231 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* 글자를 키워 질문의 자리가 모자라면 버튼이 내려간다. 아래의 .finish도 같다. */
+.asked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+}
+
+/* 긴 질문이 덱을 화면 밖으로 밀지 않게 두 줄만 보인다. 전체 질문은 결과 화면에 나온다. */
+.question {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  flex: 1 1 6em;
+  font-size: var(--text-l);
+  line-height: 1.5;
+}
+
+/* 고르는 동안 위에 붙어 있는 띠. 풀이 화면의 주제 선택과 같은 모양이다. */
+.seats {
+  position: sticky;
+  z-index: 1;
+  top: var(--margin);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-inline: calc(-1 * var(--space-m));
+  border-block: var(--line) solid var(--ink);
+  background: var(--stock);
+}
+
+.seats li + li {
+  border-left: var(--line) solid var(--ink);
+}
+
+.seat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  width: 100%;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.seat > :first-child {
+  flex: none;
+  width: 35px;
+}
+
+.seat small {
+  display: block;
+  font-size: var(--text-s);
+}
+
+.empty {
+  /* 카드 뒷면 그림의 높이 */
+  height: 57px;
+  border: var(--line) dashed var(--ink);
+  border-radius: 3px;
+}
+
+/* 자리와 덱 사이의 빈틈에 넣어, 보이거나 사라져도 덱이 움직이지 않는다. */
+.hint {
+  height: 0;
+  margin-block: -14px -2px;
+  font-size: var(--text-s);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 키보드로 덱에 들어왔을 때만 보인다. */
+.hint:not(:has(+ .deck :focus-visible)) {
+  visibility: hidden;
+}
+
+/* 26장씩 세 줄. 카드는 다음 카드에 덮여 왼쪽 44px만 보이고, 줄의 마지막 카드만 다 보인다. */
+.deck {
+  display: grid;
+  grid-template-columns: repeat(25, 44px) 68px;
+  row-gap: 14px;
+  isolation: isolate;
+  margin-inline: calc(-1 * var(--space-m));
+  padding: 20px var(--space-m) 10px;
+  overflow: auto hidden;
+  /* 끝까지 밀었을 때 브라우저의 뒤로 가기가 일어나지 않게 한다. */
+  overscroll-behavior-x: contain;
+  /* 카드를 잇달아 눌러도 화면이 확대되지 않게 한다. 가로와 세로 스크롤은 그대로 된다. */
+  touch-action: manipulation;
+}
+
+.card {
+  position: relative;
+  width: 68px;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 5px;
+  /* 초점을 받은 카드가 위의 자리와 아래의 버튼 띠에 가리지 않게 한다. */
+  scroll-margin-block: 96px 88px;
+  scroll-margin-inline: 40px;
+}
+
+/* 이미지로 다루면 길게 누르거나 끌 때 저장 메뉴가 뜬다. */
+.card > img {
+  pointer-events: none;
+}
+
+.card[aria-pressed='true'] {
+  translate: 0 -10px;
+}
+
+.card[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.card:focus-visible {
+  z-index: 1;
+}
+
+.mark {
+  position: absolute;
+  bottom: 50%;
+  left: 0;
+  width: 44px;
+  border: var(--line) solid var(--ink);
+  background: var(--yolk);
+  /* 글자를 키워도 '과거'가 이 폭의 한 줄에 들어간다. */
+  font-size: min(var(--text-s), 19px);
+}
+
+.finish {
+  position: sticky;
+  z-index: 1;
+  /* 내비게이션의 윗선과 겹친다. */
+  bottom: calc(var(--margin) + var(--nav-height) - var(--line));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-inline: calc(-1 * var(--space-m));
+  padding: var(--space-s) var(--space-m);
+  border-block: var(--line) solid var(--ink);
+  background: var(--stock);
+}
+
+.finish p {
+  flex: 1 1 5em;
+  font-size: var(--text-s);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .card:hover > img {
+    border-color: var(--yolk);
+  }
+}
+
+@media (min-width: 1024px) {
+  .seats {
+    top: calc(var(--margin) + var(--nav-height));
+  }
+
+  .finish {
+    bottom: var(--margin);
+  }
+
+  .card {
+    scroll-margin-top: calc(var(--nav-height) + 96px);
+  }
+}
+
+/* 가로로 돌린 휴대전화처럼 낮은 화면에서는 덱이 보일 자리를 남긴다. em이라 글자를 키운 화면도 여기에 든다. */
+@media (max-height: 31.25em) {
+  .finish {
+    position: static;
+    z-index: auto;
+  }
+}
+
+/* 휴대전화에서 글자나 화면을 크게 키우면 자리의 그림을 빼서 띠를 낮춘다. 안내는 여러 줄이라 보일 때만 자리를 차지한다. */
+@media (max-width: 19em) {
+  .seat > :first-child {
+    display: none;
+  }
+
+  .hint {
+    height: auto;
+    margin-block: 0;
+    white-space: normal;
+  }
+
+  .hint:not(:has(+ .deck :focus-visible)) {
+    display: none;
+  }
+
+  .card {
+    scroll-margin-top: 7rem;
+  }
+}
+
+/* 덱 한 줄(1,200px)이 다 들어가는 폭. 화면의 최대 폭보다 넓어 양옆으로 조금 넘긴다. */
+@media (min-width: 1250px) {
+  .step {
+    align-self: center;
+    width: 1200px;
+  }
+
+  .seats,
+  .deck,
+  .finish {
+    margin-inline: 0;
+  }
+
+  .seats,
+  .finish {
+    border-inline: var(--line) solid var(--ink);
+  }
+}

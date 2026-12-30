@@ -1,0 +1,49 @@
+.summary {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-m);
+  font-size: var(--text-s);
+}
+
+/* 긴 질문은 두 줄만 보인다. 전체 질문은 결과 화면에 나온다. */
+.question {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.6;
+}
+
+/* 카드 한 장의 자리와 이름은 되도록 한 줄에 둔다. */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-m);
+  line-height: 1.6;
+}
+
+.position {
+  font-size: var(--text-s);
+}
+
+.name {
+  font-family: var(--font-title);
+}
+
+/* 링크 안에서는 질문이나 오늘의 카드 이름이 눌러 여는 글로 보이게 한다. */
+a > .summary > .question,
+a > .summary > .heading + .cards .name {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+a:hover > .summary > .question,
+a:hover > .summary > .heading + .cards .name {
+  text-decoration-thickness: 2px;
+}

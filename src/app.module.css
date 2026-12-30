@@ -1,0 +1,70 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 2 * var(--margin));
+  padding-bottom: var(--nav-height);
+}
+
+.shell main {
+  flex: 1;
+}
+
+/* 1909년 카드 위쪽의 번호 자리 */
+.appName {
+  max-width: none;
+  padding-top: var(--space-m);
+  font-family: var(--font-title);
+  text-align: center;
+}
+
+.short {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 카드 아래쪽처럼 산과 땅으로 화면을 마감한다. 휴대전화에서는 내비게이션이 땅을 잇는다. */
+.ground {
+  padding-top: 72px;
+  background: url('./assets/horizon.svg') center top / 2400px 72px repeat-x;
+}
+
+.footnote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 var(--space-m) var(--space-s);
+  background: var(--field);
+  color: var(--stock);
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    padding-bottom: 0;
+  }
+
+  .top {
+    position: sticky;
+    /* 스크롤되는 내용의 띠(z-index: 1)가 이 아래로 지나간다. */
+    z-index: 2;
+    top: var(--margin);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-height);
+    padding-inline: var(--space-l) var(--space-m);
+    border-bottom: var(--line) solid var(--ink);
+    background: var(--field);
+    color: var(--stock);
+  }
+
+  .appName {
+    padding-top: 0;
+    font-size: var(--text-l);
+  }
+}

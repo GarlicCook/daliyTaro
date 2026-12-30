@@ -1,0 +1,43 @@
+/* 1909년 카드의 인쇄 잉크에서 뽑은 색. 함께 써도 되는 조합은 contrast.test.ts가 확인한다. */
+:root {
+  color-scheme: light;
+
+  --sky: #a9c4c1;
+  --stock: #f3ebd8;
+  --ink: #211c1a;
+  --yolk: #f0cb46;
+  --field: #5b6b33;
+  --brick: #9c3521;
+  --plum: #46263f;
+
+  --font-title: 'Song Myung', 'Nanum Myeongjo', AppleMyungjo, Batang, serif;
+  --font-body: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+  /* 1rem은 17px이고 한 단계는 약 1.25배다. */
+  --text-s: calc(14rem / 17);
+  --text-m: 1rem;
+  --text-l: calc(21rem / 17);
+  --text-xl: calc(27rem / 17);
+  --text-2xl: calc(33rem / 17);
+  --text-3xl: calc(42rem / 17);
+
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 40px;
+
+  /* 풀이 화면의 카드. 가장 긴 이름인 '운명의 수레바퀴'가 이름판 한 줄에 들어가는 폭. 글자를 키워도 화면을 넘지 않는다. */
+  --card-width: min(11rem, 100vw - 2 * (var(--margin) + var(--space-m)));
+
+  /* 먹선 굵기, 터치 대상의 최소 크기, 화면을 두르는 카드 여백, 내비게이션 높이 */
+  --line: 2px;
+  --touch: 48px;
+  --margin: 6px;
+  --nav-height: 64px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --margin: 14px;
+  }
+}
