@@ -1,0 +1,60 @@
+# main에 올리면 게이트를 실행하고, 통과한 빌드를 그대로 GitHub Pages에 올린다.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 배포 도중에 다음 배포가 끼어들지 않게 한다. 기다리는 것은 가장 새로운 하나만 남는다.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: 실패한 까닭을 남긴다
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-logs
+          path: |
+            .gate/last/*.log
+            .gate/last/*.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+      # 다시 빌드하지 않고, 게이트가 시험한 빌드를 올린다.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .gate/last/dist
+
+  deploy:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
