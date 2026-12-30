@@ -27,7 +27,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # --with-deps는 쓰지 않는다. 라이브러리는 러너에 있고, 쓰지 않는 글꼴을 받느라 10분이 걸린 적이 있다.
+      - run: npx playwright install chromium
       - run: npm test
       - name: 실패한 까닭을 남긴다
         if: failure()
